@@ -68,6 +68,19 @@ class MyHomePage extends StatelessWidget {
               },
               child: const Text('Show Info Snackbar'),
             ),
+            const SizedBox(height: 16),
+            ElevatedButton(
+              onPressed: () {
+                SeparableSnackbar.show(
+                  context: context,
+                  title: 'Debug',
+                  message: 'Use that information to tell the user about an feature in progress...',
+                  type: SeparableSnackbarType.debug,
+                  onUndo: () {},
+                );
+              },
+              child: const Text('Show Error with Undo'),
+            ),
           ],
         ),
       ),

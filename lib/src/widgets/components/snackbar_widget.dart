@@ -31,8 +31,8 @@ class _SeparableSnackbarState extends State<SeparableSnackbarWidget>
     super.initState();
     _controller = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 500),
-      reverseDuration: const Duration(milliseconds: 500),
+      duration: const Duration(milliseconds: 800),
+      reverseDuration: const Duration(milliseconds: 800),
     );
     _offsetAnimation =
         Tween<Offset>(begin: const Offset(0, 3), end: Offset.zero).animate(
@@ -104,21 +104,7 @@ class _SeparableSnackbarState extends State<SeparableSnackbarWidget>
                     ],
                   ),
                 ),
-                if (widget.onUndo != null) ...[
-                  TextButton(
-                    onPressed: () {
-                      widget.onUndo!();
-                      _dismissSnackBar();
-                    },
-                    child: const Text(
-                      "UnMake",
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ),
-                ] else ...[
+        
                   GestureDetector(
                     onTap: _dismissSnackBar,
                     behavior: HitTestBehavior.translucent,
@@ -139,7 +125,7 @@ class _SeparableSnackbarState extends State<SeparableSnackbarWidget>
                     ),
                   ),
                 ],
-              ],
+              
             ),
           ),
         ),

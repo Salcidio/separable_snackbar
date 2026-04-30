@@ -46,5 +46,16 @@ void main() {
 
     // Should be gone
     expect(find.text('Test Title'), findsNothing);
+
+    // Tap AGAIN to ensure no LateInitializationError occurs
+    await tester.tap(find.text('Show'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(find.text('Test Title'), findsOneWidget);
+
+    // Wait for it to disappear again
+    await tester.pump(const Duration(seconds: 2));
+    await tester.pumpAndSettle();
+    expect(find.text('Test Title'), findsNothing);
   });
 }

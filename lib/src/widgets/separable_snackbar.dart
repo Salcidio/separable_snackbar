@@ -4,29 +4,28 @@ import 'package:seprable/src/widgets/components/snackbar_widget.dart';
 
 /// A utility class to show customizable snackbars using the Flutter Overlay system.
 class SeparableSnackbar {
-  static late final Color _backgroundColor;
-
   /// Shows a snackbar with the given title and message.
   static void show({
     required BuildContext context,
     required String title,
     required String message,
     SeparableSnackbarType type = SeparableSnackbarType.info,
-    Duration duration = const Duration(milliseconds: 500),
+    Duration duration = const Duration(seconds: 4),
     VoidCallback? onUndo,
   }) {
+    final Color backgroundColor;
     switch (type) {
       case SeparableSnackbarType.error:
-        _backgroundColor = Colors.redAccent;
+        backgroundColor = Colors.redAccent;
         break;
       case SeparableSnackbarType.debug:
-        _backgroundColor = Colors.blueGrey;
+        backgroundColor = Colors.blueGrey;
         break;
       case SeparableSnackbarType.info:
-        _backgroundColor = Colors.blueAccent;
+        backgroundColor = Colors.blueAccent;
         break;
       case SeparableSnackbarType.success:
-        _backgroundColor = Colors.green;
+        backgroundColor = Colors.green;
         break;
     }
     final overlay = Overlay.of(context);
@@ -35,7 +34,7 @@ class SeparableSnackbar {
       builder: (context) => SeparableSnackbarWidget(
         title: title,
         message: message,
-        color: _backgroundColor,
+        color: backgroundColor,
         duration: duration,
         onUndo: onUndo,
         onDismissed: () => overlayEntry.remove(),
