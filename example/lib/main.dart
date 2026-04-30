@@ -27,9 +27,7 @@ class MyHomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Seprable Example'),
-      ),
+      appBar: AppBar(title: const Text('Seprable Example')),
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -53,8 +51,7 @@ class MyHomePage extends StatelessWidget {
                   title: 'Error',
                   message: 'Something went wrong.',
                   type: SeparableSnackbarType.error,
-                  onUndo: () {
-                  },
+                  onUndo: () {},
                 );
               },
               child: const Text('Show Error with Undo'),

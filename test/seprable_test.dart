@@ -3,7 +3,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:seprable/seprable.dart';
 
 void main() {
-  testWidgets('SeparableSnackbar shows and disappears', (WidgetTester tester) async {
+  testWidgets('SeparableSnackbar shows and disappears', (
+    WidgetTester tester,
+  ) async {
     await tester.pumpWidget(
       MaterialApp(
         home: Scaffold(
@@ -29,7 +31,9 @@ void main() {
     // Tap the button to show snackbar
     await tester.tap(find.text('Show'));
     await tester.pump(); // Trigger the build
-    await tester.pump(const Duration(milliseconds: 100)); // Start entry animation
+    await tester.pump(
+      const Duration(milliseconds: 100),
+    ); // Start entry animation
 
     // Check if title and message are visible
     expect(find.text('Test Title'), findsOneWidget);
@@ -38,7 +42,7 @@ void main() {
     // Wait for the duration + animations to complete
     // Entry (500ms) + Duration (1s) + Exit (500ms) = 2s
     await tester.pump(const Duration(seconds: 2));
-    await tester.pumpAndSettle(); 
+    await tester.pumpAndSettle();
 
     // Should be gone
     expect(find.text('Test Title'), findsNothing);

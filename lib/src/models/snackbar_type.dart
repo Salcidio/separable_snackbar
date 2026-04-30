@@ -1,14 +1,14 @@
-/// Defines the visual theme and purpose of the [SeparableSnackbar].
+/// Defines the visual theme and purpose of the snackbar.
 enum SeparableSnackbarType {
-  /// Positive confirmation of an action.
+  /// Positive confirmation.
   success,
 
-  /// Notification of a failure or error.
+  /// Failure or error.
   error,
 
-  /// General information or announcement.
+  /// General information.
   info,
 
-  /// Diagnostic information for developers.
+  /// Diagnostic information.
   debug,
 }

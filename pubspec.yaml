@@ -1,8 +1,16 @@
 name: seprable
 description: A highly customizable and elegant snackbar package for Flutter that uses Overlay for non-blocking notifications.
 version: 0.0.1
-repository: https://github.com/yourusername/seprable # TODO: Update with your repository URL
-homepage: https://github.com/yourusername/seprable # TODO: Update with your repository URL
+repository: https://github.com/Salcidio/separable_snackbar 
+homepage: https://github.com/Salcidio/separable_snackbar
+issue_tracker: https://github.com/Salcidio/separable_snackbar/issues
+
+topics:
+  - snackbar
+  - overlay
+  - ui
+  - animation
+  - notification
 
 environment:
   sdk: ^3.11.5
