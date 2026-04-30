@@ -19,7 +19,7 @@ Add the dependency to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  seprable: ^0.0.1
+  seprable: ^0.0.3
 ```
 
 ## 📖 Usage
