@@ -1,3 +1,0 @@
-dartdoc:
-  exclude:
-    - 'package:seprable/src/widgets/components/snackbar_widget.dart'

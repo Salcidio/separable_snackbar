@@ -6,7 +6,7 @@ import 'package:seprable/src/widgets/components/snackbar_widget.dart';
 class SeparableSnackbar {
   static late final Color _backgroundColor;
 
-  /// Shows a snackbar with the given [title] and [message].
+  /// Shows a snackbar with the given title and message.
   static void show({
     required BuildContext context,
     required String title,
