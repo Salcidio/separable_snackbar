@@ -104,28 +104,27 @@ class _SeparableSnackbarState extends State<SeparableSnackbarWidget>
                     ],
                   ),
                 ),
-        
-                  GestureDetector(
-                    onTap: _dismissSnackBar,
-                    behavior: HitTestBehavior.translucent,
-                    child: Container(
-                      padding: EdgeInsets.all(6),
-                      decoration: BoxDecoration(
-                        color: Colors.white.withValues(alpha: 0.1),
-                        borderRadius: BorderRadius.circular(6),
-                        border: Border.all(
-                          color: Colors.white.withValues(alpha: 0.5),
-                        ),
-                      ),
-                      child: const Icon(
-                        Icons.close,
-                        color: Colors.white,
-                        size: 20,
+                const Gap(12),
+                GestureDetector(
+                  onTap: _dismissSnackBar,
+                  behavior: HitTestBehavior.translucent,
+                  child: Container(
+                    padding: const EdgeInsets.all(6),
+                    decoration: BoxDecoration(
+                      color: Colors.white.withValues(alpha: 0.1),
+                      borderRadius: BorderRadius.circular(6),
+                      border: Border.all(
+                        color: Colors.white.withValues(alpha: 0.5),
                       ),
                     ),
+                    child: const Icon(
+                      Icons.close,
+                      color: Colors.white,
+                      size: 20,
+                    ),
                   ),
-                ],
-              
+                ),
+              ],
             ),
           ),
         ),

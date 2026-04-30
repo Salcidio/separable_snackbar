@@ -10,7 +10,7 @@ class SeparableSnackbar {
     required String title,
     required String message,
     SeparableSnackbarType type = SeparableSnackbarType.info,
-    Duration duration = const Duration(seconds: 4),
+    Duration duration = const Duration(seconds: 2),
     VoidCallback? onUndo,
   }) {
     final Color backgroundColor;
