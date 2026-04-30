@@ -67,7 +67,7 @@ SeparableSnackbar.show(
 
 ## 📝 Additional information
 
-For more information, visit the [repository](https://github.com/yourusername/seprable).
+For more information, visit the [repository](https://github.com/Salcidio/separable_snackbar).
 
 ## 📄 License
 
