@@ -1,4 +1,7 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:gap/gap.dart';
 
 class SeparableSnackbarWidget extends StatefulWidget {
@@ -26,6 +29,7 @@ class _SeparableSnackbarState extends State<SeparableSnackbarWidget>
     with SingleTickerProviderStateMixin {
   late AnimationController _controller;
   late Animation<Offset> _offsetAnimation;
+  Timer? _dissmissTimer;
   @override
   void initState() {
     super.initState();
@@ -43,17 +47,15 @@ class _SeparableSnackbarState extends State<SeparableSnackbarWidget>
           ),
         );
     _controller.forward();
-    Future.delayed(widget.duration, () {
-      if (mounted) {
-        _dismissSnackBar();
-      }
-    });
+    _startTimer();
+    HapticFeedback.lightImpact();
   }
 
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
+  void _startTimer() {
+    _dissmissTimer?.cancel();
+    _dissmissTimer = Timer(widget.duration, () {
+      if (mounted) _dismissSnackBar();
+    });
   }
 
   Future<void> _dismissSnackBar() async {
@@ -63,68 +65,87 @@ class _SeparableSnackbarState extends State<SeparableSnackbarWidget>
     }
   }
 
+  void _pauseTimer() {
+    _dissmissTimer?.cancel();
+  }
+
+  @override
+  void dispose() {
+    _dissmissTimer?.cancel();
+    _controller.dispose();
+
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Positioned(
       left: 16,
       right: 16,
       bottom: 24,
-      child: SlideTransition(
-        position: _offsetAnimation,
-        child: Material(
-          elevation: 6,
-          borderRadius: BorderRadius.circular(6),
-          color: widget.color.withValues(alpha: 0.8),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
-            child: Row(
-              children: [
-                const Gap(12),
-                Expanded(
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        widget.title,
-                        style: const TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 14,
-                          color: Colors.white,
+      child: GestureDetector(
+        onTapDown: (details) => _pauseTimer(),
+        onTapUp: (details) => _startTimer(),
+        onPanEnd: (details) => _startTimer(),
+        onPanDown: (details) => _pauseTimer(),
+
+        child: SlideTransition(
+          position: _offsetAnimation,
+          child: Material(
+            elevation: 6,
+            borderRadius: BorderRadius.circular(6),
+            color: widget.color.withValues(alpha: 1),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
+              child: Row(
+                children: [
+                  const Gap(12),
+                  Expanded(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          widget.title,
+                          style: const TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 14,
+                            color: Colors.white,
+                          ),
                         ),
-                      ),
-                      Gap(2),
-                      Text(
-                        widget.message,
-                        style: const TextStyle(
-                          fontSize: 11,
-                          color: Colors.white,
+                        const Gap(2),
+                        Text(
+                          widget.message,
+                          style: const TextStyle(
+                            fontSize: 11,
+                            color: Colors.white,
+                          ),
                         ),
-                      ),
-                    ],
-                  ),
-                ),
-                const Gap(12),
-                GestureDetector(
-                  onTap: _dismissSnackBar,
-                  behavior: HitTestBehavior.translucent,
-                  child: Container(
-                    padding: const EdgeInsets.all(6),
-                    decoration: BoxDecoration(
-                      color: Colors.white.withValues(alpha: 0.1),
-                      borderRadius: BorderRadius.circular(6),
-                      border: Border.all(
-                        color: Colors.white.withValues(alpha: 0.5),
-                      ),
-                    ),
-                    child: const Icon(
-                      Icons.close,
-                      color: Colors.white,
-                      size: 20,
+                      ],
                     ),
                   ),
-                ),
-              ],
+                  const Gap(12),
+                  GestureDetector(
+                    onTap: _dismissSnackBar,
+                    behavior: HitTestBehavior.translucent,
+                    child: Container(
+                      padding: const EdgeInsets.all(6),
+                      decoration: BoxDecoration(
+                        color: Colors.white.withValues(alpha: 0.1),
+                        borderRadius: BorderRadius.circular(6),
+                        border: Border.all(
+                          color: Colors.white.withValues(alpha: 0.5),
+                        ),
+                      ),
+                      child: const Icon(
+                        Icons.close,
+                        color: Colors.white,
+                        size: 20,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         ),
